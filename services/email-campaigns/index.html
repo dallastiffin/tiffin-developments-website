@@ -15,6 +15,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/main.css?v=6">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Email Campaigns", "serviceType": "Email Campaigns", "description": "Email campaigns for Ontario small businesses: lead follow-up, past-customer offers, seasonal promotions and newsletters, written and sent for you.", "url": "https://www.tiffindevelopments.com/services/email-campaigns/", "areaServed": "Ontario", "provider": {"@type": "ProfessionalService", "name": "Tiffin Developments", "url": "https://www.tiffindevelopments.com/", "telephone": "+1-226-602-0654"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this allowed in Canada?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with consent. Every email follows Canada’s anti-spam law (CASL), with an easy unsubscribe link."}}, {"@type": "Question", "name": "I don’t have an email list.", "acceptedAnswer": {"@type": "Answer", "text": "We can start one from your past customers and add a sign-up to your website and lead forms."}}, {"@type": "Question", "name": "Which email tool do you use?", "acceptedAnswer": {"@type": "Answer", "text": "We can work in the tool you have, or set one up for you."}}]}]</script>
+<style>
+.x-hero{padding-block:clamp(40px,7vw,88px) clamp(40px,6vw,72px)}
+.x-hero .grid{display:grid;gap:40px;align-items:center}
+.x-hero .copy{text-align:center}
+.x-hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;max-width:15ch;margin-inline:auto}
+.x-hero .lede{margin:20px auto 0;font-size:clamp(18px,1.7vw,20px);color:var(--muted);max-width:48ch}
+.x-hero .actions{justify-content:center}
+@media (min-width:900px){.x-hero .grid{grid-template-columns:1.05fr .95fr;gap:56px}.x-hero .copy{text-align:left}.x-hero h1,.x-hero .lede{margin-inline:0}.x-hero .actions{justify-content:flex-start}}
+.demo{position:relative;max-width:440px;margin-inline:auto;width:100%}
+.demo-tag{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -28px rgba(19,32,31,.35),0 2px 8px rgba(19,32,31,.06);overflow:hidden}
+.d-in{animation:dIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.d-logo{flex:none;width:36px;height:36px;border-radius:10px;background:#13201F;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.d-stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.d-stat small{display:block;font-size:13px;color:var(--muted)}
+.d-stat b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.d-note{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:#fff}
+.d-note i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--teal-deep)}
+.d-note i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.d-note b{font-weight:600}
+.d-note span{color:var(--muted)}
+.d-feed{display:grid;gap:8px;min-height:130px;align-content:start}
+@media (prefers-reduced-motion:reduce){.d-in{animation:none}}
+.em{padding:16px 18px 18px}
+.em .hd{display:grid;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14px}
+.em .hd span{color:var(--muted)}
+.em .hd b{font-weight:600;color:var(--ink)}
+.em .body{padding:12px 0;font-size:14px;color:var(--muted);line-height:1.45}
+.em .body p{margin:0 0 8px}
+.em .body .cta{display:inline-block;margin-top:2px;padding:7px 12px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;font-size:13px}
+.em .send{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.em .track{flex:1;height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
+.em .track i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.2s ease}
+.em .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.em .d-stat b{font-size:22px}
+.em .meter{height:4px;border-radius:999px;background:#DCE4E2;margin-top:6px;overflow:hidden}
+.em .meter i{display:block;height:100%;width:0;background:var(--teal);transition:width .8s ease}
+@media (prefers-reduced-motion:reduce){.em .track i,.em .meter i{transition:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -22,12 +62,24 @@
 <nav aria-label="Main"><div class="navlinks"><a href="../../services/google-business-profile/">GBP &amp; Reviews</a><a href="../../services/ad-campaigns/">Ad Campaigns</a><a href="../../services/lead-generation-funnels/">Lead Gen Funnels</a><a href="../../services/email-campaigns/" aria-current="page">Email Campaigns</a></div><details class="mnav"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mnav-label">Menu</span></summary><div class="mnav-panel"><a href="../../services/google-business-profile/">GBP &amp; Reviews</a><a href="../../services/ad-campaigns/">Ad Campaigns</a><a href="../../services/lead-generation-funnels/">Lead Gen Funnels</a><a href="../../services/email-campaigns/" aria-current="page">Email Campaigns</a><a href="#book">Book a call</a></div></details><a class="btn" href="#book">Book a call</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="x-hero"><div class="wrap"><div class="grid">
+<div class="copy">
 <p class="crumb"><a href="../../">Home</a> / Email Campaigns</p>
 <h1>Email Campaigns</h1>
 <p class="lede">The people who already know you are the easiest to win. We write and send short emails that bring them back, and follow up with leads who went quiet.</p>
 <div class="actions"><a class="btn" href="#book"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book a free call</a></div>
-</div></section>
+</div>
+<div class="demo" aria-label="Animated example: an email to past customers being opened, clicked and turning into bookings">
+<div class="dcard" aria-hidden="true"><div class="em">
+<div class="hd"><div><span>From</span> <b>Maple Ridge Heating</b></div><div><span>To</span> <b>214 past customers</b></div><div><span>Subject</span> <b>Time for your furnace tune-up?</b></div></div>
+<div class="body"><p>Hi Sarah, it’s been about a year since we serviced your furnace. A quick tune-up now helps it run safely all winter.</p><span class="cta">Book a tune-up</span></div>
+<div class="send"><span id="eState">Ready to send</span><span class="track"><i id="eBar"></i></span></div>
+<div class="stats"><div class="d-stat"><small>Opened</small><b id="eO">0</b><div class="meter"><i id="eOm"></i></div></div><div class="d-stat"><small>Clicked</small><b id="eC">0</b><div class="meter"><i id="eCm"></i></div></div><div class="d-stat"><small>Booked</small><b id="eB">0</b><div class="meter"><i id="eBm"></i></div></div></div>
+<div class="d-feed" id="eFeed" style="min-height:92px"></div>
+</div></div>
+<span class="demo-tag">Example campaign for a made-up business</span>
+</div>
+</div></div></section>
 <section class="sec soft"><div class="wrap"><div class="sec-head"><h2>What you get</h2></div><ul class="ticks"><li><b>Lead follow-up</b><span>A short series of emails for people who asked for a quote but haven’t booked.</span></li><li><b>Past customer campaigns</b><span>Check-ins, reminders and offers that bring repeat work.</span></li><li><b>Seasonal promotions</b><span>Timed emails for your busy season or slow months.</span></li><li><b>Simple newsletters</b><span>A short monthly email that keeps you top of mind.</span></li><li><b>Design and writing</b><span>Clean emails in your voice that look good on a phone.</span></li><li><b>Opens, clicks and bookings</b><span>A short report after every campaign.</span></li></ul></div></section><section class="sec"><div class="wrap split">
 <div><h2>Good fit for</h2><ul class="fit" style="margin-top:16px"><li>Businesses with a customer list they never email</li><li>Seasonal businesses</li><li>Services people buy again</li></ul></div>
 <div><h2 style="margin-bottom:12px">Questions</h2><div class="faq"><details><summary>Is this allowed in Canada?</summary><p>Yes, with consent. Every email follows Canada’s anti-spam law (CASL), with an easy unsubscribe link.</p></details><details><summary>I don’t have an email list.</summary><p>We can start one from your past customers and add a sign-up to your website and lead forms.</p></details><details><summary>Which email tool do you use?</summary><p>We can work in the tool you have, or set one up for you.</p></details></div></div>
@@ -72,5 +124,30 @@
 </div></footer>
 <script src="../../assets/site.js?v=4" defer></script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6adbf601c5fa611730dd1df8"></script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
+function count(n,from,to,ms){if(reduce){n.textContent=to;return;}var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/(ms||800),1);n.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function run(steps,reset,gap,pause){var i=0;function next(){if(i>=steps.length){setTimeout(function(){reset();i=0;setTimeout(next,700);},pause);return;}steps[i++]();setTimeout(next,gap);}reset();setTimeout(next,900);}
+var st=document.getElementById('eState'),bar=document.getElementById('eBar'),O=document.getElementById('eO'),C=document.getElementById('eC'),B=document.getElementById('eB'),Om=document.getElementById('eOm'),Cm=document.getElementById('eCm'),Bm=document.getElementById('eBm'),feed=document.getElementById('eFeed');
+if(!st)return;
+var CAL="<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/></svg>",v={o:0,c:0,b:0};
+function set(k,n,m,to,max){count(n,v[k],to);v[k]=to;m.style.width=Math.min(100,to/max*100)+'%';}
+function booked(name){feed.insertBefore(el('<div class="d-note d-in"><i>'+CAL+'</i><div><b>Booked a tune-up</b> <span>'+name+'</span></div></div>'),feed.firstChild);while(feed.children.length>2)feed.removeChild(feed.lastChild);}
+var S=[
+ function(){st.textContent='Sending…';bar.style.width='100%';},
+ function(){st.textContent='Sent to 214';set('o',O,Om,38,214);},
+ function(){set('o',O,Om,71,214);set('c',C,Cm,9,214/4);},
+ function(){set('o',O,Om,96,214);set('c',C,Cm,17,214/4);set('b',B,Bm,2,214/20);booked('Dave R.');},
+ function(){set('o',O,Om,108,214);set('c',C,Cm,23,214/4);set('b',B,Bm,5,214/20);booked('Lisa M.');},
+ function(){set('b',B,Bm,7,214/20);booked('Raj P.');}
+];
+function reset(){st.textContent='Ready to send';bar.style.transition='none';bar.style.width='0';[Om,Cm,Bm].forEach(function(m){m.style.transition='none';m.style.width='0';});O.textContent=C.textContent=B.textContent=0;v={o:0,c:0,b:0};feed.innerHTML='';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transition='';[Om,Cm,Bm].forEach(function(m){m.style.transition='';});});});}
+if(reduce){S.forEach(function(f){f()});return;}
+run(S,reset,1700,3200);
+})();
+</script>
 </body>
 </html>

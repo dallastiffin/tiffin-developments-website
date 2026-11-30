@@ -16,19 +16,49 @@
 <link rel="stylesheet" href="../../assets/main.css?v=6">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Lead generation funnels and missed-call text-back", "serviceType": "Lead generation funnels and missed-call text-back", "description": "Landing pages, quote forms, call tracking and missed-call text-back for Ontario contractors. Turn ad clicks and searches into booked jobs, and stop losing missed calls to competitors.", "url": "https://www.tiffindevelopments.com/services/lead-generation-funnels/", "areaServed": "Ontario", "audience": {"@type": "BusinessAudience", "audienceType": "Contractors and trades businesses"}, "provider": {"@type": "ProfessionalService", "name": "Tiffin Developments", "url": "https://www.tiffindevelopments.com/", "telephone": "+1-226-602-0654"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a new website?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. We can add landing pages beside your current site, or build a simple new one."}}, {"@type": "Question", "name": "Are the leads shared with anyone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every lead goes to you only."}}, {"@type": "Question", "name": "How fast will I see leads?", "acceptedAnswer": {"@type": "Answer", "text": "Paid ads can bring calls within days. Organic search and map results usually take a few months."}}, {"@type": "Question", "name": "Can I keep my phone number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Missed-call text-back works with your existing business number."}}, {"@type": "Question", "name": "Is texting people who called me allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when they contacted you first. Every text includes an easy way to opt out, following Canada’s anti-spam law (CASL)."}}]}]</script>
 <style>
-.tb{display:grid;gap:32px;align-items:center}
-@media (min-width:880px){.tb{grid-template-columns:1.1fr .9fr;gap:56px}.tb .sec-head{text-align:left;margin-inline:0}}
-.phone{max-width:320px;margin-inline:auto;width:100%;background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px 16px 22px;box-shadow:0 24px 60px -28px rgba(19,32,31,.35)}
-.phone .bar{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.phone .bar .av{width:34px;height:34px;border-radius:50%;background:#13201F;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-.phone .bar b{display:block;font-size:15px}
-.phone .bar small{color:var(--muted);font-size:13px}
-.phone .missed{margin:14px auto 10px;text-align:center;font-size:13px;color:#B3261E;font-weight:600}
-.bub{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.35;margin-top:8px}
-.bub.out{background:var(--teal);color:#fff;border-bottom-right-radius:4px;margin-left:auto}
-.bub.in{background:var(--soft);border-bottom-left-radius:4px}
-.bub small{display:block;font-size:12px;opacity:.75;margin-top:4px}
-.tb-tag{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.x-hero{padding-block:clamp(40px,7vw,88px) clamp(40px,6vw,72px)}
+.x-hero .grid{display:grid;gap:40px;align-items:center}
+.x-hero .copy{text-align:center}
+.x-hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;max-width:15ch;margin-inline:auto}
+.x-hero .lede{margin:20px auto 0;font-size:clamp(18px,1.7vw,20px);color:var(--muted);max-width:48ch}
+.x-hero .actions{justify-content:center}
+@media (min-width:900px){.x-hero .grid{grid-template-columns:1.05fr .95fr;gap:56px}.x-hero .copy{text-align:left}.x-hero h1,.x-hero .lede{margin-inline:0}.x-hero .actions{justify-content:flex-start}}
+.demo{position:relative;max-width:440px;margin-inline:auto;width:100%}
+.demo-tag{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -28px rgba(19,32,31,.35),0 2px 8px rgba(19,32,31,.06);overflow:hidden}
+.d-in{animation:dIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.d-logo{flex:none;width:36px;height:36px;border-radius:10px;background:#13201F;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.d-stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.d-stat small{display:block;font-size:13px;color:var(--muted)}
+.d-stat b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.d-note{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:#fff}
+.d-note i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--teal-deep)}
+.d-note i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.d-note b{font-weight:600}
+.d-note span{color:var(--muted)}
+.d-feed{display:grid;gap:8px;min-height:130px;align-content:start}
+@media (prefers-reduced-motion:reduce){.d-in{animation:none}}
+.ph{padding:16px 16px 18px}
+.ph .bar{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ph .bar b{display:block;font-size:15px}
+.ph .bar small{color:var(--muted);font-size:13px}
+.ph .thread{min-height:318px;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.ph .missed{align-self:center;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#FCECEA;color:#B3261E;font-size:13px;font-weight:600}
+.ph .missed svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ph .b{max-width:84%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.35}
+.ph .b small{display:block;font-size:11.5px;opacity:.75;margin-top:3px}
+.ph .o{background:var(--teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.ph .n{background:var(--soft);border-bottom-left-radius:4px;align-self:flex-start}
+.ph .auto{align-self:flex-end;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.ph .typing{align-self:flex-start;background:var(--soft);border-radius:16px;padding:10px 12px;display:flex;gap:4px}
+.ph .typing span{width:6px;height:6px;border-radius:50%;background:#9AAAA7;animation:tp 1s infinite}
+.ph .typing span:nth-child(2){animation-delay:.15s}.ph .typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ph .booked{display:flex;gap:10px;align-items:center;margin-top:4px;padding:11px 12px;border-radius:12px;background:#E7F5EC;color:#14532D;font-size:14px}
+.ph .booked i{flex:none;width:28px;height:28px;border-radius:50%;background:#1E7B45;color:#fff;display:grid;place-items:center}
+.ph .booked svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ph .booked b{display:block}
 </style>
 </head>
 <body>
@@ -37,25 +67,27 @@
 <nav aria-label="Main"><div class="navlinks"><a href="../../services/google-business-profile/">GBP &amp; Reviews</a><a href="../../services/ad-campaigns/">Ad Campaigns</a><a href="../../services/lead-generation-funnels/" aria-current="page">Lead Gen Funnels</a><a href="../../services/email-campaigns/">Email Campaigns</a></div><details class="mnav"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mnav-label">Menu</span></summary><div class="mnav-panel"><a href="../../services/google-business-profile/">GBP &amp; Reviews</a><a href="../../services/ad-campaigns/">Ad Campaigns</a><a href="../../services/lead-generation-funnels/" aria-current="page">Lead Gen Funnels</a><a href="../../services/email-campaigns/">Email Campaigns</a><a href="#book">Book a call</a></div></details><a class="btn" href="#book">Book a call</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="x-hero"><div class="wrap"><div class="grid">
+<div class="copy">
 <p class="crumb"><a href="../../">Home</a> / Lead Gen Funnels</p>
-<h1 class="wide">Lead gen funnels that turn clicks into booked jobs</h1>
+<h1>Lead gen funnels that turn clicks into booked jobs</h1>
 <p class="lede">A focused page for each service, a short quote form that asks the right questions, tracking that shows where each lead came from, and a text back to every call you miss.</p>
 <div class="actions"><a class="btn" href="#book"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book a free call</a><a class="btn ghost" href="#text-back">Missed-call text-back</a></div>
-</div></section>
+</div>
+<div class="demo" aria-label="Animated example: a missed call gets an automatic text and turns into a booked job">
+<div class="dcard" aria-hidden="true"><div class="ph">
+<div class="bar"><span class="d-logo">MR</span><div><b>Maple Ridge Plumbing</b><small>Your business number</small></div></div>
+<div class="thread" id="lThread"></div>
+</div></div>
+<span class="demo-tag">Example conversation for a made-up business</span>
+</div>
+</div></div></section>
 <section class="sec soft"><div class="wrap"><div class="sec-head"><h2>What you get</h2></div>
 <ul class="ticks"><li><b>Landing pages</b><span>One clear page per service and area, built to get a call or a quote request.</span></li><li><b>Short, smart forms</b><span>Only the questions you need to quote or book.</span></li><li><b>Call and form tracking</b><span>See which ad, search or post every lead came from.</span></li><li><b>Missed-call text-back</b><span>Anyone you can’t answer gets a text from your business right away.</span></li><li><b>Instant follow-up</b><span>Every new form lead gets a text or email right away.</span></li><li><b>Monthly report</b><span>Leads, cost per lead and what we’re changing next.</span></li></ul>
 </div></section>
-<section class="sec" id="text-back"><div class="wrap tb">
+<section class="sec" id="text-back"><div class="wrap">
 <div><div class="sec-head"><h2>Missed-Call Text-Back</h2><p>You can’t answer the phone from a roof or a crawl space. When a call goes unanswered, the caller gets a text from your business within seconds, so they don’t move on to the next contractor on their list.</p></div>
-<ul class="ticks" style="grid-template-columns:1fr"><li><b>Sent within seconds</b><span>Every missed call gets a friendly text right away, day or night.</span></li><li><b>Keeps the conversation going</b><span>They reply with what they need, and you pick it up when you’re free.</span></li><li><b>Reply from your phone</b><span>All texts land in one inbox you can answer from anywhere.</span></li><li><b>Works with your number</b><span>No new phone number for your customers to learn.</span></li></ul></div>
-<div><div class="phone" aria-label="Example: a missed call followed by an automatic text">
-<div class="bar"><span class="av" aria-hidden="true">MR</span><div><b>Maple Ridge Plumbing</b><small>Your business number</small></div></div>
-<p class="missed">Missed call · 2:14 PM</p>
-<div class="bub out">Hi, it’s Maple Ridge Plumbing. Sorry we missed your call, we’re on a job. What can we help with?<small>2:14 PM</small></div>
-<div class="bub in">Hot water tank is leaking. Can someone come today?<small>2:16 PM</small></div>
-<div class="bub out">Yes, we can be there by 5. What’s the address?<small>2:21 PM</small></div>
-</div><span class="tb-tag">Example conversation</span></div>
+<ul class="ticks"><li><b>Sent within seconds</b><span>Every missed call gets a friendly text right away, day or night.</span></li><li><b>Keeps the conversation going</b><span>They reply with what they need, and you pick it up when you’re free.</span></li><li><b>Reply from your phone</b><span>All texts land in one inbox you can answer from anywhere.</span></li><li><b>Works with your number</b><span>No new phone number for your customers to learn.</span></li></ul></div>
 </div></section>
 <section class="sec"><div class="wrap split">
 <div><h2>Good fit for</h2><ul class="fit" style="margin-top:16px"><li>Contractors who miss calls on the job</li><li>Businesses running or starting ads</li><li>Websites that get visits but few calls</li><li>Owners tired of buying shared leads</li></ul></div>
@@ -101,5 +133,29 @@
 </div></footer>
 <script src="../../assets/site.js?v=4" defer></script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6adbf601c5fa611730dd1df8"></script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
+function count(n,from,to,ms){if(reduce){n.textContent=to;return;}var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/(ms||800),1);n.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function run(steps,reset,gap,pause){var i=0;function next(){if(i>=steps.length){setTimeout(function(){reset();i=0;setTimeout(next,700);},pause);return;}steps[i++]();setTimeout(next,gap);}reset();setTimeout(next,900);}
+var t=document.getElementById('lThread');if(!t)return;
+var PH="<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2M16 3l5 5M21 3l-5 5\"/></svg>";
+var OK="<svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>";
+function add(h){var n=el(h);n.classList.add('d-in');t.appendChild(n);return n;}
+var typing;
+var S=[
+ function(){add('<span class="missed">'+PH+'Missed call · 2:14 PM</span>')},
+ function(){add('<div class="b o">Hi, it’s Maple Ridge Plumbing. Sorry we missed your call, we’re on a job. What can we help with?<small>2:14 PM</small></div>');add('<span class="auto">Sent automatically</span>')},
+ function(){typing=add('<div class="typing"><span></span><span></span><span></span></div>')},
+ function(){if(typing)typing.remove();add('<div class="b n">Hot water tank is leaking. Can someone come today?<small>2:16 PM</small></div>')},
+ function(){add('<div class="b o">Yes, we can be there by 5. What’s the address?<small>2:21 PM</small></div>')},
+ function(){add('<div class="b n">42 Elm St. Thank you!<small>2:22 PM</small></div>')},
+ function(){add('<div class="booked"><i>'+OK+'</i><div><b>Job booked</b>Today, 5:00 PM · 42 Elm St.</div></div>')}
+];
+if(reduce){S.forEach(function(f,i){if(i!=2)f();});return;}
+run(S,function(){t.innerHTML='';},1500,3400);
+})();
+</script>
 </body>
 </html>
