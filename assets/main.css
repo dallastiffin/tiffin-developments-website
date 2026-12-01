@@ -224,3 +224,8 @@ img,svg{display:block;max-width:100%}
 .top nav a[aria-current="page"]{color:var(--ink);background:var(--soft)}
 @media (max-width:980px){.mnav{display:block}}
 @media (max-width:400px){.mnav-label{display:none}.mnav summary{padding:8px 10px}.top .wrap{gap:8px}}
+
+/* logo */
+.brand-logo{display:block;height:52px;width:auto}
+.foot .brand-logo{height:56px}
+@media (max-width:620px){.top .brand-logo{height:44px}}
