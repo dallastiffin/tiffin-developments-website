@@ -2,12 +2,12 @@
 :root{
   --bg:#FFFFFF;
   --soft:#F1F6F5;
-  --tint:#E3F1EE;
+  --tint:#E2F0ED;
   --ink:#13201F;
   --muted:#53625F;
   --line:#DCE4E2;
-  --teal:#0B6E69;
-  --teal-deep:#08524E;
+  --teal:#0F6B5E;
+  --teal-deep:#0B5046;
   --teal-ink:#FFFFFF;
   --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
@@ -92,7 +92,7 @@ img,svg{display:block;max-width:100%}
 .try p{margin-top:4px;color:#CDE7E3}
 .try .btns{display:flex;flex-wrap:wrap;gap:10px}
 .try .btn{background:#fff;color:var(--teal-deep)}
-.try .btn:hover{background:#E9F5F3}
+.try .btn:hover{background:#E8F4F1}
 
 /* service pages */
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px 40px;grid-template-columns:1fr}
