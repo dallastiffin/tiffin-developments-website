@@ -14,6 +14,9 @@ within a minute or two.
   script are inline. The sign-up form posts to the Lead Router as service "Tap Badge"; `?src=door` or
   `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
   Links to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
+- `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment: Google access and
+  past-customer list steps. Settings at the bottom of the file: `MANAGER_EMAIL`, `UPLOAD_LINK`. Not indexed.
+- `tap-badge/door/` — Dallas's own door-visit and after-sign-up checklists. Not indexed, not linked.
 - `heat-pump-rebates/…` — rebate preview pages for individual HVAC contractors.
 
 ## Redirects

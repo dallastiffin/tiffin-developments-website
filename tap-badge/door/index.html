@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Badge checklists</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#D7F205">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/main.css?v=8">
+<style>
+body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5B4;--teal:#14213D;--teal-deep:#0A1228;--hivis:#D7F205;--disp:'Archivo',var(--font)}
+.tb h1,.tb h2,.tb h3.d,.tb .tb-mark{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.025em}
+.tb :focus-visible{outline-color:var(--ink)}
+.tb-mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;line-height:1;white-space:nowrap;color:var(--ink)}
+.tb-mark i{width:22px;height:30px;border-radius:5px;background:var(--ink);position:relative;flex:none}
+.tb-mark i::before{content:"";position:absolute;left:7px;top:4px;width:8px;height:3px;border-radius:2px;background:var(--hivis)}
+.tb-mark i::after{content:"";position:absolute;left:6px;bottom:6px;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--hivis)}
+.tb-by{font-size:13px;color:var(--muted);font-weight:500;text-decoration:none;white-space:nowrap}
+.tb-by b{color:#0F6B5E;font-weight:600}
+.tb-id{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;row-gap:2px}
+@media (max-width:520px){.tb-id{flex-direction:column;gap:3px}.tb-by{font-size:12px}}
+.band{background:var(--hivis);padding-block:clamp(32px,5vw,56px);border-bottom:22px solid transparent;border-image:repeating-linear-gradient(115deg,#D3D8DF 0 7px,#BFC5CE 7px 14px) 22}
+.band h1{font-size:clamp(32px,5vw,52px);line-height:1;max-width:16ch}
+.band p{margin-top:14px;font-size:clamp(17px,1.6vw,19px);max-width:50ch;color:#1E2C4C}
+.narrow{max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:600 16px var(--font);min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.grp{margin-top:26px}
+.grp:first-child{margin-top:0}
+.grp h2{font-size:22px}
+.grp > p{color:var(--muted);font-size:15.5px;margin-top:4px}
+.cl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.cl li{border-bottom:1px solid var(--line)}
+.cl label{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:14px 2px;cursor:pointer}
+.cl input{width:26px;height:26px;margin:1px 0 0;accent-color:var(--ink)}
+.cl b{display:block;font-weight:600}
+.cl span{display:block;color:var(--muted);font-size:15.5px}
+.cl input:checked + div b{text-decoration:line-through;color:var(--muted)}
+.cl a{color:var(--ink);font-weight:600}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar output{font-weight:600}
+.bar .btn{min-height:44px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="tb">
+<header class="top"><div class="wrap">
+<div class="tb-id"><a class="tb-mark" href="../"><i aria-hidden="true"></i>Tap Badge</a><a class="tb-by" href="../../">powered by <b>Tiffin Developments</b></a></div>
+
+</div></header>
+<main>
+<section class="sec" style="padding-top:28px"><div class="wrap narrow">
+<h1 style="font-size:clamp(28px,4vw,40px);line-height:1.05">Tap Badge checklists</h1>
+<p style="color:var(--muted);margin-top:8px">For your use, not for customers. Ticks are saved on this phone until you reset them.</p>
+<div class="links"><a href="../?src=door#start">Sign-up form</a><a href="https://buy.stripe.com/14AeV5gML0Nv8t7g1j1sQ0j" rel="noopener">Monthly pay link</a><a href="https://buy.stripe.com/00w8wHcwv1RzbFj3ex1sQ0k" rel="noopener">Yearly pay link</a><a href="/t/dashboard">Tap tracker</a></div>
+<div class="tabs" role="tablist" style="margin-top:22px"><button role="tab" aria-selected="true" data-p="door">At the door</button><button role="tab" aria-selected="false" data-p="office">After sign-up</button></div>
+<div class="panel" id="door"><div class="grp"><h2>Before you knock</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Badges in the bag</b><span>Three per client, plus your demo badge.</span></div></label></li><li><label><input type="checkbox"><div><b>Phone charged and signed in</b><span>Signed in to the Google account you use for client profiles.</span></div></label></li><li><label><input type="checkbox"><div><b>Look up their Google profile</b><span>Know their review count and rating before you walk in.</span></div></label></li></ul></div><div class="grp"><h2>Show it</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Tap the demo badge on their phone</b><span>Let them see the review page open. That is the pitch.</span></div></label></li><li><label><input type="checkbox"><div><b>Show the crew tap counts</b><span>Open the tap dashboard so they see who is asking.</span></div></label></li></ul></div><div class="grp"><h2>Sign them up</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Fill in the sign-up form with them</b><span>Use the door link so the lead is tagged. <a href="../?src=door#start">Open the sign-up form</a></span></div></label></li><li><label><input type="checkbox"><div><b>They pay on their own phone</b><span>The Pay and start button shows after the form. Or text them the link.</span></div></label></li></ul></div><div class="grp"><h2>Google access</h2><p>Do this before you leave. It starts the 7-day wait for full manager features.</p><ul class="cl"><li><label><input type="checkbox"><div><b>Send the access request</b><span><a href="https://business.google.com/" rel="noopener">Business Profile Manager</a>, then Manage invites, then Request access. Search their business name. Ask for manager.</span></div></label></li><li><label><input type="checkbox"><div><b>They approve it on their phone</b><span>Google emails the owner. Watch them tap Approve.</span></div></label></li><li><label><input type="checkbox"><div><b>If no email shows up</b><span>They add you: profile, three dots, Business Profile settings, People and access, Add, your email, Manager.</span></div></label></li></ul></div><div class="grp"><h2>Ten names</h2><p>Enough to start the text campaign today.</p><ul class="cl"><li><label><input type="checkbox"><div><b>Take ten recent customers</b><span>Name and mobile number, read from their phone or invoices.</span></div></label></li><li><label><input type="checkbox"><div><b>Confirm they did work for each one</b><span>Say it out loud and note that they confirmed.</span></div></label></li><li><label><input type="checkbox"><div><b>Tell them the upload link comes tomorrow</b><span>For the rest of the list, in any form they have.</span></div></label></li></ul></div><div class="grp"><h2>Badges</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Hand over the badges</b><span>Write down which badge number goes to which crew member.</span></div></label></li><li><label><input type="checkbox"><div><b>Test tap each badge</b><span>On their phone, in front of them.</span></div></label></li><li><label><input type="checkbox"><div><b>Show the hand-over line</b><span>“Would you mind leaving us a review? Just tap here.”</span></div></label></li></ul></div><div class="grp"><h2>Before you leave</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Explain the review replies</b><span>They get a text with a reply to approve.</span></div></label></li><li><label><input type="checkbox"><div><b>Explain the after-job texts</b><span>They text you the customer’s name and number when a job wraps up.</span></div></label></li><li><label><input type="checkbox"><div><b>Save your number in their phone</b><span>So your texts are not ignored.</span></div></label></li></ul></div></div><div class="panel" id="office" hidden><div class="grp"><h2>Same day</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Add their badges in the tap tracker</b><span>Client name, crew names and their Google review link. <a href="/t/dashboard/cards">Open the tap tracker</a></span></div></label></li><li><label><input type="checkbox"><div><b>Check the payment went through</b><span>In Stripe, under the Tap Badge product.</span></div></label></li><li><label><input type="checkbox"><div><b>Add the client in GoHighLevel</b><span>Contact, business name and plan.</span></div></label></li><li><label><input type="checkbox"><div><b>Start the campaign with the ten names</b><span>Only customers they confirmed.</span></div></label></li><li><label><input type="checkbox"><div><b>Send the welcome page link</b><span>For ad sign-ups Stripe sends them there. For door sign-ups, text it. <a href="../welcome/">Open the welcome page</a></span></div></label></li></ul></div><div class="grp"><h2>Day 1</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Text the upload link for the full list</b></div></label></li><li><label><input type="checkbox"><div><b>Check Google access was approved</b><span>If not, resend the request or call.</span></div></label></li></ul></div><div class="grp"><h2>Day 3</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Reminder if either step is still open</b><span>Mention the money back applies once both are done.</span></div></label></li><li><label><input type="checkbox"><div><b>Phone anyone who signed up from an ad</b><span>They have not met you yet.</span></div></label></li></ul></div><div class="grp"><h2>Day 7</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Confirm you can reply to reviews</b><span>The 7-day wait for new managers is over.</span></div></label></li><li><label><input type="checkbox"><div><b>Load the full customer list</b><span>Clean it, then add it to the campaign.</span></div></label></li></ul></div><div class="grp"><h2>Day 25</h2><p>Before the 30-day money back ends.</p><ul class="cl"><li><label><input type="checkbox"><div><b>Send them their numbers</b><span>Taps by crew member and new reviews since they started.</span></div></label></li><li><label><input type="checkbox"><div><b>Ask how the crew is finding the badges</b><span>Fix anything now, not after they ask for a refund.</span></div></label></li></ul></div><div class="grp"><h2>Every month</h2><ul class="cl"><li><label><input type="checkbox"><div><b>Send the monthly report</b><span>Taps by badge next to new reviews.</span></div></label></li><li><label><input type="checkbox"><div><b>Make the best-review Facebook graphic</b></div></label></li></ul></div></div>
+<div class="bar"><output id="count"></output><button class="btn" id="reset" type="button">Reset this list</button></div>
+</div></section>
+</main>
+<script>
+(function(){
+  var KEY = 'tb-checklists-v1', state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ state = {}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  var panels = document.querySelectorAll('.panel'), tabs = document.querySelectorAll('.tabs button'), out = document.getElementById('count');
+  panels.forEach(function(p){ p.querySelectorAll('input').forEach(function(c, i){
+    c.dataset.k = p.id + ':' + i; c.checked = !!state[c.dataset.k];
+    c.addEventListener('change', function(){ state[c.dataset.k] = c.checked; save(); tally(); });
+  }); });
+  function current(){ return document.querySelector('.panel:not([hidden])'); }
+  function tally(){ var b = current().querySelectorAll('input'), n = current().querySelectorAll('input:checked').length; out.textContent = n + ' of ' + b.length + ' done'; }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.hidden = p.id !== t.dataset.p; }); tally();
+  }); });
+  document.getElementById('reset').addEventListener('click', function(){
+    current().querySelectorAll('input').forEach(function(c){ c.checked = false; state[c.dataset.k] = false; }); save(); tally(); window.scrollTo(0,0);
+  });
+  tally();
+})();
+</script>
+</body>
+</html>
