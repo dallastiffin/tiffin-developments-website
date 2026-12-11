@@ -222,7 +222,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 </div></section>
 
 <section class="sec soft"><div class="wrap"><div class="split">
-<div class="sec-head"><h2>Questions</h2><p>Something else? Call or text <a href="tel:+16476462734">(647) 646-2734</a>.</p></div>
+<div class="sec-head"><h2>Questions</h2><p>Something else? Call or text <a href="tel:+12266020654">(226) 602-0654</a>.</p></div>
 <div class="faq"><details><summary>What is a Tap Badge?</summary><p>A badge with a small chip inside. Your customer holds their phone near it and your Google review page opens. The QR code on the badge does the same job for any phone with a camera.</p></details><details><summary>What else is included besides the badges?</summary><p>A text campaign to your past customers, a review request text after every job, a reply to every new review, a monthly report and your best review made into a Facebook post each month.</p></details><details><summary>Does my customer need an app?</summary><p>No. Most phones from the last several years open the link with a tap. For older phones, the QR code works with the camera.</p></details><details><summary>What do you need from me?</summary><p>Your business name as it shows on Google, the names of the crew members who will wear the badges, a list of your past customers and manager access to your Google Business Profile so we can reply to reviews.</p></details><details><summary>Do I have to program anything?</summary><p>No. We program every badge before it reaches you. It works the first time someone taps it.</p></details><details><summary>What does it cost?</summary><p>$297 a month plus HST, or $2,970 a year plus HST, which works out to two months free. Both cover up to three badges and everything listed on this page.</p></details><details><summary>Is there a contract?</summary><p>No. On the monthly plan you pay month to month and can cancel any time. The yearly plan is paid up front for twelve months.</p></details><details><summary>How does the 30-day money back work?</summary><p>If you are not happy in your first 30 days, hand the badges back and we refund what you paid. It applies once you have sent us your past-customer list and given us access to your Google profile, so we have had a fair chance to do the work.</p></details><details><summary>Is texting my past customers allowed?</summary><p>Yes, for customers you have done work for. Every text says who it is from and includes an easy way to opt out, following Canada’s anti-spam law (CASL).</p></details><details><summary>Who replies to my reviews?</summary><p>We do. When a new review comes in you get a text with a reply already written. Approve it and we post it for you.</p></details><details><summary>Will I get 5-star reviews?</summary><p>We can’t promise a rating or a number of reviews, and nobody honestly can. We make it easy for every customer to leave an honest review. Google doesn’t allow picking and choosing who gets asked.</p></details><details><summary>What do you track?</summary><p>Each tap: which badge, the time, the rough area and the type of phone. We don’t collect your customer’s name or phone number from a tap. A tap is not a review, so the report shows taps next to the new reviews on your profile.</p></details><details><summary>What if a badge gets lost?</summary><p>Tell us. We switch the lost badge off so it can’t be used and set up a new one. One replacement a year is free.</p></details><details><summary>What happens if I cancel?</summary><p>Your badges stop opening your review page and the texts stop. Every review you collected stays on your Google profile. Those are yours.</p></details></div>
 </div></div></section>
 
@@ -261,7 +261,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 <h3>Got it. Your setup details are in.</h3>
 <ol id="tbNext"></ol>
 <a class="btn" id="tbPay" hidden>Pay and start</a>
-<p>Questions? Call or text <a href="tel:+16476462734">(647) 646-2734</a> or email <a href="mailto:dallas@tiffindevelopments.com">dallas@tiffindevelopments.com</a>.</p>
+<p>Questions? Call or text <a href="tel:+12266020654">(226) 602-0654</a> or email <a href="mailto:dallas@tiffindevelopments.com">dallas@tiffindevelopments.com</a>.</p>
 </div>
 </div></section>
 </main>
@@ -281,7 +281,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 (function(){
   /* ---- settings ---- */
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbyUzWIbd-lu-Lbsx4iQWj0bLN1fqSG2pyzyhrR7O4clNP8Rx0wFUqknTYX8_Cjhx77fng/exec";
-  var SITE_KEY = "tiffin-developments";
+  var SITE_KEY = "tap-badge"; /* Lead Router site: own sheet, alerts to manager@tiffindevelopments.com */
   var PAY_LINKS = {monthly: "https://buy.stripe.com/14AeV5gML0Nv8t7g1j1sQ0j", yearly: "https://buy.stripe.com/00w8wHcwv1RzbFj3ex1sQ0k"}; /* Stripe Payment Links */
 
   /* ---- demo ---- */
@@ -329,7 +329,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
     if(val('message')) lines.push('', 'Note: ' + val('message'));
     var payload = { site: SITE_KEY, name: val('name'), phone: val('phone'), email: val('email'), city: val('city'), service: 'Tap Badge',
       message: lines.join('\n'), source: 'Tap Badge sign-up' + (src ? ' (' + src + ')' : ''), pageUrl: window.location.href, botcheck: val('botcheck') };
-    var fail = "That didn't go through. Call or text (647) 646-2734 and we'll set you up by phone.";
+    var fail = "That didn't go through. Call or text (226) 602-0654 and we'll set you up by phone.";
     function ok(){
       var PAY_LINK = val('plan').indexOf('Yearly') === 0 ? PAY_LINKS.yearly : PAY_LINKS.monthly;
       var steps = [

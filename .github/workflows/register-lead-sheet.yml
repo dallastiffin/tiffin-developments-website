@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/register-lead-sheet.yml"]
-# Sites registered: tiffin-developments (main site), tiffin-realtors (/realtors/)
+# Sites registered: tiffin-developments (main site), tiffin-realtors (/realtors/), tap-badge (/tap-badge/ sign-ups, alerts to manager@)
 jobs:
   register:
     runs-on: ubuntu-latest
@@ -30,8 +30,21 @@ jobs:
           echo "Router reply (realtors):"
           curl -sSL -H "Content-Type: text/plain" --data "$body" "$ENDPOINT" || echo "(readback failed; registration may still have succeeded)"
           echo
-      - name: Send test lead
+          body=$(jq -nc --arg s "$SECRET" '{action:"register",secret:$s,site:"tap-badge",businessName:"Tap Badge",domain:"www.tiffindevelopments.com",notifyEmail:"manager@tiffindevelopments.com",headerColor:"#14213D"}')
+          echo "Router reply (tap-badge):"
+          curl -sSL -H "Content-Type: text/plain" --data "$body" "$ENDPOINT" || echo "(readback failed; registration may still have succeeded)"
+          echo
+      - name: Send Tap Badge test sign-up
         if: ${{ github.event_name == 'push' || inputs.test_lead }}
+        env:
+          ENDPOINT: ${{ secrets.LEAD_ROUTER_ENDPOINT }}
+        run: |
+          sleep 5
+          body='{"site":"tap-badge","name":"TEST LEAD - delete me","phone":"555-000-0000","email":"test@example.com","city":"Test","service":"Tap Badge","message":"TAP BADGE SIGN-UP\nBusiness: Test Roofing (not a real business)\nTrade: Roofing\nGoogle profile: not given, find by name and town\nBadge 1: Mike\nBadge 2: no name yet\nBadge 3: no name yet\nPlan: Monthly, $297 + HST\nCame from: setup test","source":"Tap Badge sign-up (setup test)","pageUrl":"https://www.tiffindevelopments.com/tap-badge/"}'
+          curl -sSL -H "Content-Type: text/plain" --data "$body" "$ENDPOINT" || true
+          echo
+      - name: Send test lead
+        if: ${{ inputs.test_lead }}
         env:
           ENDPOINT: ${{ secrets.LEAD_ROUTER_ENDPOINT }}
         run: |
