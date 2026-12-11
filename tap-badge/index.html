@@ -331,7 +331,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
         pay.href = PAY_LINK + (PAY_LINK.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(payload.email);
         pay.hidden = false;
       }
-      form.hidden = true; status.hidden = true; done.hidden = false; done.focus();
+      form.style.display = 'none'; status.hidden = true; done.hidden = false; done.focus();
       done.scrollIntoView({block:'center'});
     }
     try{
