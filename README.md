@@ -5,15 +5,15 @@ needed to deploy — push to `main` and GitHub Pages publishes to https://www.ti
 within a minute or two.
 
 ## Pages (Nov 29, 2026 restructure)
-- Services, in nav order: `google-business-profile` (GBP & Reviews), `ad-campaigns`,
+- Services, in nav order: Tap Badge (`/tap-badge/`, replaced the old GBP & Reviews page Dec 11, 2026), `ad-campaigns`,
   `lead-generation-funnels` (includes Missed-Call Text-Back), `email-campaigns`.
 - All pages use `assets/main.css` (teal/white, Onest). Below 980px the nav collapses into a
   "Menu" dropdown (`<details class="mnav">`). `assets/site.css` is still used by privacy.html.
 - `contractor-leads/` — exclusive contractor leads offer ($599/month) with intro video.
 - `tap-badge/` — Tap Badge (review badges, $297/month for up to 3). Self-contained page: its styles and
   script are inline. The sign-up form posts to the Lead Router as service "Tap Badge"; `?src=door` or
-  `?src=fb` on the URL is recorded with the lead. Set `PAY_LINK` in the page script to a Stripe Payment
-  Link to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
+  `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
+  Links to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
 - `heat-pump-rebates/…` — rebate preview pages for individual HVAC contractors.
 
 ## Redirects
@@ -23,7 +23,7 @@ a JavaScript redirect and a canonical tag pointing at the new page (noindex).
 - `services/chatbot-ai-text-back/`, `services/ai-chatbots/`, `services/ai-phone-receptionist/`,
   `services/instant-lead-follow-up/`, `ai-automation/ai-receptionist/`, `ai-automation/ai-website-chat/`,
   `ai-automation/instant-lead-follow-up/` → `services/lead-generation-funnels/`
-- `services/review-automation/`, `ai-automation/review-automation/` → `services/google-business-profile/`
+- `services/review-automation/`, `ai-automation/review-automation/` → `tap-badge/`
 - `services/ai-automation/`, `services/workflow-automation/`, `ai-automation/`,
   `ai-automation/workflow-automation/` → home page
 - `realtors/` and all its pages (retired realtor sub-site) → home page
