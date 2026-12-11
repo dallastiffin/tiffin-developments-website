@@ -10,6 +10,10 @@ within a minute or two.
 - All pages use `assets/main.css` (teal/white, Onest). Below 980px the nav collapses into a
   "Menu" dropdown (`<details class="mnav">`). `assets/site.css` is still used by privacy.html.
 - `contractor-leads/` — exclusive contractor leads offer ($599/month) with intro video.
+- `tap-badge/` — Tap Badge (review badges, $297/month for up to 3). Self-contained page: its styles and
+  script are inline. The sign-up form posts to the Lead Router as service "Tap Badge"; `?src=door` or
+  `?src=fb` on the URL is recorded with the lead. Set `PAY_LINK` in the page script to a Stripe Payment
+  Link to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
 - `heat-pump-rebates/…` — rebate preview pages for individual HVAC contractors.
 
 ## Redirects
