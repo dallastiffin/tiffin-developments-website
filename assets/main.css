@@ -1,15 +1,18 @@
-/* Tiffin Developments — main site. Simple: white ground, deep teal accent, one face (Onest). */
+/* Tiffin Developments — main site. Hi-vis yellow, workwear navy, reflective tape (same system as Tap Badge).
+   Type: Archivo expanded for headings, Onest for reading. */
 :root{
   --bg:#FFFFFF;
-  --soft:#F1F6F5;
-  --tint:#E2F0ED;
-  --ink:#13201F;
-  --muted:#53625F;
-  --line:#DCE4E2;
-  --teal:#0F6B5E;
-  --teal-deep:#0B5046;
+  --soft:#F1F3F7;
+  --tint:#EEF5B4;
+  --ink:#14213D;
+  --muted:#4D586E;
+  --line:#DADFE8;
+  --teal:#14213D;      /* main action colour. Name kept from the old teal theme. */
+  --teal-deep:#0A1228;
   --teal-ink:#FFFFFF;
+  --hivis:#D7F205;
   --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --disp:'Archivo',var(--font);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -59,7 +62,7 @@ img,svg{display:block;max-width:100%}
 .chip .icon{width:18px;height:18px;color:var(--teal)}
 .chip.on{background:var(--teal);color:#fff}
 .chip.on .icon{color:#fff}
-.path .to{width:18px;height:18px;color:#9AA8A5}
+.path .to{width:18px;height:18px;color:#7C879B}
 @media (prefers-reduced-motion:no-preference){
   .path li{opacity:0;transform:translateY(6px);animation:pin .5s cubic-bezier(.2,.8,.2,1) forwards}
   .path li:nth-child(2){animation-delay:.12s}.path li:nth-child(3){animation-delay:.24s}.path li:nth-child(4){animation-delay:.36s}
@@ -89,10 +92,10 @@ img,svg{display:block;max-width:100%}
 /* try strip */
 .try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:24px clamp(18px,3vw,32px);border-radius:14px;background:var(--teal);color:#fff}
 .try h2{font-size:clamp(22px,2.4vw,28px)}
-.try p{margin-top:4px;color:#CDE7E3}
+.try p{margin-top:4px;color:#C5CCDA}
 .try .btns{display:flex;flex-wrap:wrap;gap:10px}
 .try .btn{background:#fff;color:var(--teal-deep)}
-.try .btn:hover{background:#E8F4F1}
+
 
 /* service pages */
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px 40px;grid-template-columns:1fr}
@@ -128,14 +131,14 @@ img,svg{display:block;max-width:100%}
 .others .icon{width:18px;height:18px;color:var(--teal)}
 
 /* booking */
-.book{background:var(--ink);color:#E8EEED}
+.book{background:var(--ink);color:#E9EDF3}
 .book h2{color:#fff}
-.book .sec-head p{color:#A9B7B4}
+.book .sec-head p{color:#C5CCDA}
 .book .sec-head a{color:#fff;font-weight:600}
 .cal{background:#fff;border-radius:14px;overflow:hidden}
 .cal iframe{display:block;width:100%;height:720px;border:0}
 @media (max-width:620px){.cal iframe{height:900px}}
-.cal-fallback{margin-top:12px;font-size:15px;color:#A9B7B4}
+.cal-fallback{margin-top:12px;font-size:15px;color:#C5CCDA}
 .cal-fallback a{color:#fff;font-weight:600}
 .msg{margin-top:22px}
 .msg summary{cursor:pointer;font-weight:600;color:#fff;padding:8px 0}
@@ -144,16 +147,16 @@ img,svg{display:block;max-width:100%}
 .field{display:flex;flex-direction:column;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-weight:600;font-size:15px;margin-bottom:6px;color:#fff}
-.field .opt{font-weight:400;color:#A9B7B4}
-.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0D1716;color:#fff;font-family:var(--font);font-size:16px}
+.field .opt{font-weight:400;color:#C5CCDA}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0A1228;color:#fff;font-family:var(--font);font-size:16px}
 .form textarea{min-height:88px;resize:vertical}
 .form select option{color:var(--ink);background:#fff}
-.form input::placeholder,.form textarea::placeholder{color:#7D8E8B}
-.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid #5CC9BE;outline-offset:1px}
+.form input::placeholder,.form textarea::placeholder{color:#8A94A8}
+.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid var(--hivis);outline-offset:1px}
 .form input[aria-invalid="true"]{border-color:#FF8A7A}
 .form .btn{width:100%;background:#fff;color:var(--teal-deep)}
 .form-status{margin-top:12px;color:#fff}
-.form-status.success{color:#8FE3C9}
+.form-status.success{color:var(--hivis)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 
 /* footer */
@@ -192,9 +195,9 @@ img,svg{display:block;max-width:100%}
 @media (min-width:760px){.contact{grid-template-columns:1fr 1fr}}
 .contact-item{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;min-width:0}
 .contact-item:hover{background:rgba(255,255,255,.1)}
-.contact-item .icon{width:28px;height:28px;color:#5CC9BE;flex:none}
+.contact-item .icon{width:28px;height:28px;color:var(--hivis);flex:none}
 .contact-item span{min-width:0;overflow-wrap:anywhere}
-.contact-item small{display:block;font-size:14px;font-weight:500;color:#A9B7B4;letter-spacing:0}
+.contact-item small{display:block;font-size:14px;font-weight:500;color:#C5CCDA;letter-spacing:0}
 @media (max-width:620px){.contact-item{justify-content:center;text-align:left}}
 
 /* contractor lead funnel */
@@ -218,7 +221,7 @@ img,svg{display:block;max-width:100%}
 .mnav summary::-webkit-details-marker{display:none}
 .mnav summary .icon{width:18px;height:18px}
 .mnav[open] summary{background:var(--soft)}
-.mnav-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -18px rgba(19,32,31,.35);padding:6px;display:grid;z-index:20}
+.mnav-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -18px rgba(20,33,61,.35);padding:6px;display:grid;z-index:20}
 .top nav .mnav-panel a{padding:12px 14px;font-size:16px;color:var(--ink)}
 .top nav .mnav-panel a:last-child{color:var(--teal-deep);font-weight:600}
 .top nav a[aria-current="page"]{color:var(--ink);background:var(--soft)}
@@ -229,3 +232,26 @@ img,svg{display:block;max-width:100%}
 .brand-logo{display:block;height:52px;width:auto}
 .foot .brand-logo{height:56px}
 @media (max-width:620px){.top .brand-logo{height:44px}}
+
+/* ---- Dec 2026 restyle: hi-vis heroes, navy panels, Archivo headings ---- */
+h1,h2{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.025em}
+.foot h2,.group h3,.tgroup h3{font-family:var(--font);font-stretch:normal;font-weight:600;letter-spacing:0}
+.hero,.x-hero,.intro-video{background:var(--hivis)}
+.hero,.x-hero{position:relative}
+.hero::after,.x-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(115deg,#D3D8DF 0 7px,#BFC5CE 7px 14px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(20,33,61,.12)}
+main .hero,main .x-hero{padding-bottom:clamp(62px,7vw,96px)}
+main .hero .lede,main .x-hero .lede,main .hero .crumb,main .x-hero .crumb,main .hero .crumb a,main .x-hero .crumb a,main .x-hero .demo-tag,.intro-video figcaption{color:#1E2C4C}
+main .hero h1{line-height:1}
+main .hero .btn.ghost,main .x-hero .btn.ghost{box-shadow:inset 0 0 0 1.5px var(--ink)}
+main .hero .btn.ghost:hover,main .x-hero .btn.ghost:hover{background:rgba(20,33,61,.08)}
+.hero .chip{background:rgba(255,255,255,.72)}
+.hero .chip .icon{color:var(--ink)}
+.hero .chip.on{background:var(--ink)}
+.hero .chip.on .icon{color:var(--hivis)}
+.hero .path .to{color:var(--ink)}
+.steps .n{background:var(--hivis);color:var(--ink)}
+.try .btn,.form .btn{background:var(--hivis);color:var(--ink)}
+.try .btn:hover,.form .btn:hover{background:#E6FA4A}
+.book :focus-visible{outline-color:var(--hivis)}
+.svc .more{color:var(--ink)}
+.others a:hover{border-color:var(--ink)}

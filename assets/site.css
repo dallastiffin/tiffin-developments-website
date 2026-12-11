@@ -9,7 +9,7 @@
   --paper-2:#E6EAE5;
   --ink:#14213D;
   --ink-soft:#4D5870;
-  --signal:#F2C230;
+  --signal:#D7F205;
   --signal-ink:#14213D;
   --panel:#14213D;
   --panel-text:#E9EDF3;
@@ -23,7 +23,7 @@
     --paper-2:#16213A;
     --ink:#E9EDF3;
     --ink-soft:#A3AEC3;
-    --signal:#F4C93F;
+    --signal:#D7F205;
     --signal-ink:#14213D;
     --panel:#1B2844;
     --panel-text:#E9EDF3;
@@ -34,7 +34,7 @@
 }
 :root[data-theme="dark"]{
   --paper:#0E1628;--paper-2:#16213A;--ink:#E9EDF3;--ink-soft:#A3AEC3;
-  --signal:#F4C93F;--signal-ink:#14213D;--panel:#1B2844;--panel-text:#E9EDF3;
+  --signal:#D7F205;--signal-ink:#14213D;--panel:#1B2844;--panel-text:#E9EDF3;
   --panel-muted:#9AA6BD;--line:rgba(233,237,243,.14);--focus:#7FA6FF;
 }
 

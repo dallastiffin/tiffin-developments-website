@@ -7,7 +7,8 @@ within a minute or two.
 ## Pages (Nov 29, 2026 restructure)
 - Services, in nav order: Tap Badge (`/tap-badge/`, replaced the old GBP & Reviews page Dec 11, 2026), `ad-campaigns`,
   `lead-generation-funnels` (includes Missed-Call Text-Back), `email-campaigns`.
-- All pages use `assets/main.css` (teal/white, Onest). Below 980px the nav collapses into a
+- All pages use `assets/main.css`. Since Dec 11, 2026 the whole site shares the Tap Badge look: hi-vis yellow
+  heroes, navy panels, Archivo headings, Onest body. The old teal logo files are kept as `assets/*-teal.png`. Below 980px the nav collapses into a
   "Menu" dropdown (`<details class="mnav">`). `assets/site.css` is still used by privacy.html.
 - `contractor-leads/` — exclusive contractor leads offer ($599/month) with intro video.
 - `tap-badge/` — Tap Badge (review badges, $297/month for up to 3). Self-contained page: its styles and
