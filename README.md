@@ -22,7 +22,8 @@ within a minute or two.
 - `wrangler.jsonc` + `src/router.js` — the Cloudflare Worker setup. The router sends tiffindevelopments.com
   requests straight to the static files. On **tapbadge.ca** it serves `tap-badge/` at the root
   (`/`, `/welcome/`, `/door/`), fixes the canonical tag, and redirects anything else to the main site.
-  Edit the Tap Badge pages once in `tap-badge/` and both domains update. `.assetsignore` keeps these
+  Edit the Tap Badge pages once in `tap-badge/` and both domains update. tapbadge.ca is the official
+  (canonical) address; the copy at tiffindevelopments.com/tap-badge/ stays live but is left out of the sitemap. `.assetsignore` keeps these
   setup files from being published.
 - `heat-pump-rebates/…` — rebate preview pages for individual HVAC contractors.
 

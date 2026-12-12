@@ -1,6 +1,7 @@
 // Host router for the Tiffin Developments Worker.
 // tiffindevelopments.com: every request goes straight to the static files, exactly as before.
 // tapbadge.ca: serves the Tap Badge pages (the /tap-badge/ folder) at the root of that domain.
+// tapbadge.ca is the official address for Tap Badge: the page's canonical tag points there on both domains.
 const TAP_HOSTS = new Set(['tapbadge.ca', 'www.tapbadge.ca']);
 const TAP_ORIGIN = 'https://tapbadge.ca';
 const MAIN_ORIGIN = 'https://www.tiffindevelopments.com';
