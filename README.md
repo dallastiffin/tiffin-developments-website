@@ -11,7 +11,7 @@ within a minute or two.
   heroes, navy panels, Archivo headings, Onest body. The old teal logo files are kept as `assets/*-teal.png`. Below 980px the nav collapses into a
   "Menu" dropdown (`<details class="mnav">`). `assets/site.css` is still used by privacy.html.
 - `contractor-leads/` — exclusive contractor leads offer ($599/month) with intro video.
-- `tap-badge/` — Tap Badge (review badges, $297/month for up to 3). Self-contained page: its styles and
+- `tap-badge/` — Tap Badge (review badges, $297/month for up to 5 badges). Self-contained page: its styles and
   script are inline. The sign-up form posts to the Lead Router under its own site key `tap-badge` (own sheet,
   alerts to manager@tiffindevelopments.com); `?src=door` or
   `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
