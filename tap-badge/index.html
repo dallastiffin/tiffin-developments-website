@@ -64,22 +64,24 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 .ring{position:absolute;left:calc(4% + 150px);top:150px;width:14px;height:14px;margin:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--ink);opacity:0;pointer-events:none}
 .phone{position:absolute;right:2%;top:10px;width:158px;height:310px;border-radius:26px;background:var(--ink);padding:7px;box-shadow:0 22px 34px -20px rgba(20,33,61,.75);transition:transform .45s cubic-bezier(.3,.9,.3,1)}
 .phone .scr{position:relative;height:100%;border-radius:20px;background:#fff;overflow:hidden;color:var(--ink)}
-.scr .idle,.scr .rev{position:absolute;inset:0;padding:14px 12px;transition:opacity .3s}
-.scr .idle{display:grid;place-content:center;text-align:center;color:var(--muted);font-size:13px;gap:6px}
-.scr .idle b{font-family:var(--disp);font-stretch:112%;font-size:30px;color:var(--ink);font-weight:800}
-.scr .rev{opacity:0}
+.scr .rev{position:absolute;inset:0;padding:14px 12px}
 .rev .av{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;margin:6px auto 0}
 .rev .nm{margin-top:8px;text-align:center;font-weight:700;font-size:14px;line-height:1.2}
 .rev .q{margin-top:3px;text-align:center;font-size:12px;color:var(--muted)}
 .rev .st{display:flex;justify-content:center;gap:3px;margin-top:12px}
-.rev .st svg{width:21px;height:21px;fill:#DADFE8;transition:fill .15s}
-.rev .box{margin-top:12px;height:66px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11.5px;line-height:1.35;color:var(--muted)}
-.rev .post{margin:10px 0 0 auto;width:max-content;padding:6px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600}
+.rev .st svg{width:21px;height:21px;fill:#F2B90C}
+.rev .box{margin-top:12px;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.rev .posted{margin:10px auto 0;width:max-content;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 7px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600}
+.rev .posted i{width:18px;height:18px;border-radius:50%;background:var(--hivis);position:relative;flex:none}
+.rev .posted i::after{content:"";position:absolute;left:5px;top:5px;width:8px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
 .demo.go .phone{transform:translateX(-34px) rotate(-5deg)}
-.demo.go .idle{opacity:0}
-.demo.go .rev{opacity:1;transition-delay:.45s}
-.demo.go .rev .st svg{fill:#F2B90C}
-.demo.go .rev .st svg:nth-child(1){transition-delay:.8s}.demo.go .rev .st svg:nth-child(2){transition-delay:.92s}.demo.go .rev .st svg:nth-child(3){transition-delay:1.04s}.demo.go .rev .st svg:nth-child(4){transition-delay:1.16s}.demo.go .rev .st svg:nth-child(5){transition-delay:1.28s}
+.demo.go .rev .st svg{animation:tbstar .3s both}
+.demo.go .rev .box{animation:tbfade .4s .5s both}
+.demo.go .rev .posted{animation:tbpop .35s 1.75s both}
+@keyframes tbstar{from{fill:#DADFE8;transform:scale(.6)}to{fill:#F2B90C;transform:scale(1)}}
+@keyframes tbfade{from{opacity:.25}to{opacity:1}}
+@keyframes tbpop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.demo.go .rev .st svg:nth-child(1){animation-delay:.8s}.demo.go .rev .st svg:nth-child(2){animation-delay:.92s}.demo.go .rev .st svg:nth-child(3){animation-delay:1.04s}.demo.go .rev .st svg:nth-child(4){animation-delay:1.16s}.demo.go .rev .st svg:nth-child(5){animation-delay:1.28s}
 .demo.go .ring{animation:ring .9s ease-out .2s 2}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
 .tally{margin-top:14px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 14px 26px -20px rgba(20,33,61,.6)}
@@ -90,7 +92,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 .tally li span i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .4s ease}
 .tally li em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .demo .cap{margin-top:10px;font-size:13.5px;text-align:center;color:#1E2C4C}
-@media (prefers-reduced-motion:reduce){.phone,.scr .idle,.scr .rev,.rev .st svg,.tally li span i{transition:none!important}.demo.go .phone{transform:none}.demo.go .ring{animation:none}}
+@media (prefers-reduced-motion:reduce){.phone,.tally li span i{transition:none!important}.demo.go .phone{transform:none}.demo.go .ring,.demo.go .rev .st svg,.demo.go .rev .box,.demo.go .rev .posted{animation:none}}
 
 /* sections */
 .tb .steps{grid-template-columns:1fr}
@@ -167,8 +169,7 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 <button type="button" class="badge" id="tbBadge" aria-label="Try it: tap the badge to see what your customer sees"><span class="slot"></span><span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span><b>Tap for a review</b><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v1H8zM0 9h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM10 8h1v3h-1zM12 9h3v1h-3zM16 8h2v1h-2zM19 9h2v2h-2zM1 11h3v1H1zM5 11h2v2H5zM8 12h2v1H8zM11 12h2v2h-2zM14 11h2v1h-2zM17 11h1v2h-1zM9 14h2v1H9zM12 15h1v2h-1zM14 14h3v1h-3zM18 14h1v3h-1zM20 15h1v1h-1zM8 16h3v1H8zM14 16h2v2h-2zM9 18h1v3H9zM11 18h2v1h-2zM17 18h4v1h-4zM11 20h3v1h-3zM15 19h1v2h-1zM18 20h2v1h-2z"/></svg><small>Tap or scan</small></button>
 <span class="ring" aria-hidden="true"></span>
 <div class="phone" aria-hidden="true"><div class="scr">
-<div class="idle"><b>4:12</b>Job done.<br>Phone in hand.</div>
-<div class="rev"><div class="av">MR</div><div class="nm">Maple Ridge Plumbing</div><div class="q">How was your service?</div><div class="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div><div class="box">Mike showed up on time and fixed the leak in an hour.</div><div class="post">Post</div></div>
+<div class="rev"><div class="av">MR</div><div class="nm">Maple Ridge Plumbing</div><div class="q">Rate your service</div><div class="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div><div class="box">Mike was on time and fixed the leak in an hour.</div><div class="posted"><i aria-hidden="true"></i>Review posted</div></div>
 </div></div>
 </div>
 <div class="tally" aria-live="polite"><p>Taps this week, by crew member</p><ul>
