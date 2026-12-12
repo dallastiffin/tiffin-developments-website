@@ -19,6 +19,11 @@ within a minute or two.
 - `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment: Google access and
   past-customer list steps. Settings at the bottom of the file: `MANAGER_EMAIL`, `UPLOAD_LINK`. Not indexed.
 - `tap-badge/door/` — Dallas's own door-visit and after-sign-up checklists. Not indexed, not linked.
+- `wrangler.jsonc` + `src/router.js` — the Cloudflare Worker setup. The router sends tiffindevelopments.com
+  requests straight to the static files. On **tapbadge.ca** it serves `tap-badge/` at the root
+  (`/`, `/welcome/`, `/door/`), fixes the canonical tag, and redirects anything else to the main site.
+  Edit the Tap Badge pages once in `tap-badge/` and both domains update. `.assetsignore` keeps these
+  setup files from being published.
 - `heat-pump-rebates/…` — rebate preview pages for individual HVAC contractors.
 
 ## Redirects
