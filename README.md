@@ -16,8 +16,8 @@ within a minute or two.
   alerts to manager@ and dallas@tiffindevelopments.com); `?src=door` or
   `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
   Links to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
-- `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment: Google access and
-  past-customer list steps. Settings at the bottom of the file: `MANAGER_EMAIL`, `UPLOAD_LINK`. Not indexed.
+- `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment. One step per
+  screen (welcome, Google access, add-us-yourself fallback, customer list, done); nothing scrolls. Settings at the bottom of the file: `MANAGER_EMAIL`, `UPLOAD_LINK`. Not indexed.
 - `tap-badge/door/` — Dallas's own door-visit and after-sign-up checklists. Not indexed, not linked.
 - `wrangler.jsonc` + `src/router.js` — the Cloudflare Worker setup. The router sends tiffindevelopments.com
   requests straight to the static files. On **tapbadge.ca** it serves `tap-badge/` at the root
