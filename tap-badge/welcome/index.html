@@ -57,6 +57,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 @media (max-height:640px){.how{gap:6px;margin-top:14px}.mark{width:64px;height:64px;border-radius:18px;margin-bottom:16px}.mark svg{width:32px;height:32px}.how li{padding:9px 12px}}
 @media (max-height:590px),(max-width:340px){.how{gap:5px;margin-top:10px}.how li{padding:7px 10px;font-size:15px;grid-template-columns:24px 1fr;gap:10px}.how li::before{width:24px;height:24px;font-size:13px}.btn{min-height:50px}.app{padding:0 18px}}
 @media (max-height:680px){[data-s=list] .mark{display:none}.body > p.later{margin-top:12px;padding:10px 14px;font-size:15px}[data-s=list] .acts{gap:8px}[data-s=list] .link{padding:6px 12px}}
+@media (max-height:680px){[data-s=find] .fields label{margin-bottom:2px;font-size:13px}[data-s=find] .link{padding:6px 12px}}
 @media (max-height:590px){.fields{gap:5px}.fields input{min-height:42px}[data-s=badges] h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -105,13 +106,14 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <section class="screen" data-s="find" data-p="40">
 <div class="body">
 <p class="step">2 of 4</p>
-<h1>Find you on Google</h1>
+<h1>Where do we ship them?</h1>
 <div class="fields">
+<div><label for="w-street">Street address</label><input id="w-street" autocomplete="street-address"></div>
 <div><label for="w-city">Town or city</label><input id="w-city" autocomplete="address-level2"></div>
-<div><label for="w-gbp">Google profile link (optional)</label><input id="w-gbp" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></div>
+<div><label for="w-postal">Postal code</label><input id="w-postal" autocomplete="postal-code" autocapitalize="characters"></div>
 </div>
 </div>
-<div class="acts"><button class="btn" type="button" id="findNext">Next</button></div>
+<div class="acts"><button class="btn" type="button" id="findNext">Next</button><button class="link" type="button" id="haveBadges">I already have my badges</button></div>
 </section>
 
 <section class="screen" data-s="google" data-p="60">
@@ -209,16 +211,24 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
     list.insertBefore(i, add); i.focus(); if(n >= 5) add.hidden = true;
   });
   var sent = '';
-  document.getElementById('findNext').addEventListener('click', function(){
+  function ship(have){
+    if(!have){
+      var bad; ['w-street', 'w-city', 'w-postal'].forEach(function(id){ var el = document.getElementById(id), b = !el.value.trim(); el.setAttribute('aria-invalid', b ? 'true' : 'false'); if(b && !bad) bad = el; });
+      if(bad){ bad.focus(); return; }
+    }
     var names = [].map.call(list.querySelectorAll('input'), function(i){ return i.value.trim(); }).filter(Boolean);
     var lines = ['TAP BADGE SET-UP DETAILS', 'Business: ' + (who.business || 'not given')];
     for(var n = 0; n < 5; n++) lines.push('Badge ' + (n + 1) + ': ' + (names[n] || 'no name yet'));
-    lines.push('Town: ' + (v('w-city') || 'not given'), 'Google profile: ' + (v('w-gbp') || 'not given, find by name and town'), 'Plan picked: ' + (who.plan || 'see Stripe'));
+    lines.push('Ship badges to: ' + (have ? 'ALREADY HAS BADGES, nothing to ship' : v('w-street') + ', ' + v('w-city') + ', ' + v('w-postal')),
+      'Town: ' + (v('w-city') || 'not given'), 'Plan picked: ' + (who.plan || 'see Stripe'));
     var body = JSON.stringify({ site: SITE_KEY, name: who.name || who.business || 'Tap Badge customer', phone: who.phone || '', email: who.email || '', city: v('w-city'),
       service: 'Tap Badge set-up', message: lines.join('\n'), source: 'Tap Badge set-up details', pageUrl: window.location.href, botcheck: '' });
     if(body !== sent){ sent = body; try{ fetch(ENDPOINT, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: body }).catch(function(){}); }catch(err){} }
     go('google');
-  });
+  }
+  document.getElementById('findNext').addEventListener('click', function(){ ship(false); });
+  document.getElementById('haveBadges').addEventListener('click', function(){ ship(true); });
+  document.querySelector('[data-s=find]').addEventListener('input', function(e){ if(e.target.value.trim()) e.target.setAttribute('aria-invalid', 'false'); });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
     var btn = e.target.closest('.screen').querySelector('.acts .btn'); if(btn) btn.click();
