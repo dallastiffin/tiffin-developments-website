@@ -25,7 +25,7 @@ body{margin:0;font:400 18px/1.45 var(--font);color:var(--ink);background:#fff;-w
 .screen{display:none;grid-template-rows:1fr auto;min-height:0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .screen.on{display:grid;animation:in .28s ease both}
 @keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-.body{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0;padding-block:8px}
+.body{display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;min-height:0;padding-block:8px;overflow-y:auto}
 .mark{width:84px;height:84px;border-radius:24px;background:var(--ink);display:grid;place-items:center;margin-bottom:26px;flex:none}
 .mark svg{width:42px;height:42px;fill:none;stroke:var(--hivis);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.025em;font-size:clamp(30px,8.4vw,40px);line-height:1.04;margin:0;max-width:13ch}
@@ -45,6 +45,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 .fine{font-size:14.5px;color:var(--muted);text-align:center;margin:2px 0 0}
 .fine a{color:var(--ink);font-weight:600}
 @media (max-height:640px){.how{gap:6px;margin-top:14px}.mark{width:64px;height:64px;border-radius:18px;margin-bottom:16px}.mark svg{width:32px;height:32px}.how li{padding:9px 12px}}
+@media (max-height:590px),(max-width:340px){.how{gap:5px;margin-top:10px}.how li{padding:7px 10px;font-size:15px;grid-template-columns:24px 1fr;gap:10px}.how li::before{width:24px;height:24px;font-size:13px}.btn{min-height:50px}.app{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
