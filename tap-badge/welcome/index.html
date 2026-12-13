@@ -43,11 +43,21 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 .how li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--hivis);font-weight:700;font-size:14px;display:grid;place-items:center}
 .how b{font-weight:600}
 .how .em{display:block;font-size:clamp(13.5px,3.9vw,16px);white-space:nowrap}
+.fields{display:grid;gap:10px;width:100%;margin-top:20px;text-align:left}
+.fields label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:0 0 4px 4px}
+.fields input{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 18px var(--font)}
+.fields input:focus{outline:3px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.fields input[aria-invalid=true]{border-color:#B3261E}
+.fields input::placeholder{color:#8A93A6;font-weight:400}
+.add{background:none;border:0;padding:10px 4px;font:600 16px var(--font);color:var(--ink);cursor:pointer;justify-self:start}
+.add[hidden]{display:none}
+@media (max-height:680px){.fields{gap:7px;margin-top:12px}.fields input{min-height:46px;padding:8px 14px;font-size:17px}[data-s=badges] .body > p,[data-s=find] .body > p{margin-top:8px}}
 .fine{font-size:14.5px;color:var(--muted);text-align:center;margin:2px 0 0}
 .fine a{color:var(--ink);font-weight:600}
 @media (max-height:640px){.how{gap:6px;margin-top:14px}.mark{width:64px;height:64px;border-radius:18px;margin-bottom:16px}.mark svg{width:32px;height:32px}.how li{padding:9px 12px}}
 @media (max-height:590px),(max-width:340px){.how{gap:5px;margin-top:10px}.how li{padding:7px 10px;font-size:15px;grid-template-columns:24px 1fr;gap:10px}.how li::before{width:24px;height:24px;font-size:13px}.btn{min-height:50px}.app{padding:0 18px}}
 @media (max-height:680px){[data-s=list] .mark{display:none}.body > p.later{margin-top:12px;padding:10px 14px;font-size:15px}[data-s=list] .acts{gap:8px}[data-s=list] .link{padding:6px 12px}}
+@media (max-height:590px){.fields{gap:5px}.fields input{min-height:42px}[data-s=badges] h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -63,24 +73,60 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 7h4"/><circle cx="12" cy="14" r="2.6"/></svg></div>
 <h1>You’re in.</h1>
-<p>Two quick things and you’re set.</p>
+<p>Four quick things and you’re set.</p>
 </div>
-<div class="acts"><button class="btn" type="button" data-go="google">Start</button></div>
+<div class="acts"><button class="btn" type="button" id="startBtn">Start</button></div>
 </section>
 
-<section class="screen" data-s="google" data-p="33">
+<section class="screen" data-s="who" data-p="10">
+<div class="body">
+<h1>Your business</h1>
+<div class="fields">
+<div><label for="w-biz">Business name</label><input id="w-biz" autocomplete="organization"></div>
+<div><label for="w-phone">Mobile phone</label><input id="w-phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+</div>
+</div>
+<div class="acts"><button class="btn" type="button" id="whoNext">Next</button></div>
+</section>
+
+<section class="screen" data-s="badges" data-p="20">
+<div class="body">
+<p class="step">1 of 4</p>
+<h1>Who wears a badge?</h1>
+<p>First names. Up to five.</p>
+<div class="fields" id="badgeList">
+<input aria-label="Badge 1 first name" placeholder="First name" autocomplete="off" autocapitalize="words">
+<button class="add" type="button" id="addBadge">+ Add another</button>
+</div>
+</div>
+<div class="acts"><button class="btn" type="button" data-go="find">Next</button><button class="link" type="button" data-go="find">Not sure yet</button></div>
+</section>
+
+<section class="screen" data-s="find" data-p="40">
+<div class="body">
+<p class="step">2 of 4</p>
+<h1>Find you on Google</h1>
+<div class="fields">
+<div><label for="w-city">Town or city</label><input id="w-city" autocomplete="address-level2"></div>
+<div><label for="w-gbp">Google profile link (optional)</label><input id="w-gbp" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></div>
+</div>
+</div>
+<div class="acts"><button class="btn" type="button" id="findNext">Next</button></div>
+</section>
+
+<section class="screen" data-s="google" data-p="60">
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.6 3.2-5.6 6.5-5.6 1.2 0 2.300.26 3.300.76"/><path d="M18 14v6M15 17h6"/></svg></div>
-<p class="step">1 of 2</p>
+<p class="step">3 of 4</p>
 <h1>Approve our Google request</h1>
-<p>Google emailed you. Open it and tap Approve.</p>
+<p>Google will email you shortly. Open it and tap Approve.</p>
 </div>
 <div class="acts"><button class="btn" type="button" data-go="list">Done</button><button class="link" type="button" data-go="manual">No email?</button></div>
 </section>
 
-<section class="screen" data-s="manual" data-p="33">
+<section class="screen" data-s="manual" data-p="60">
 <div class="body">
-<p class="step">1 of 2</p>
+<p class="step">3 of 4</p>
 <h1>Add us yourself</h1>
 <ol class="how">
 <li><span>Search your business on Google</span></li>
@@ -93,10 +139,10 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="acts"><button class="btn alt" type="button" id="copy">Copy our email</button><button class="btn" type="button" data-go="list">Done</button></div>
 </section>
 
-<section class="screen" data-s="list" data-p="66">
+<section class="screen" data-s="list" data-p="80">
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></div>
-<p class="step">2 of 2</p>
+<p class="step">4 of 4</p>
 <h1>Send your past customers</h1>
 <p>Any format. A file, a spreadsheet or photos of invoices.</p>
 <p class="later">Don’t have it now? That’s ok. Dallas will call you shortly to connect.</p>
@@ -121,6 +167,8 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <script>
 (function(){
   /* ---- settings ---- */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyUzWIbd-lu-Lbsx4iQWj0bLN1fqSG2pyzyhrR7O4clNP8Rx0wFUqknTYX8_Cjhx77fng/exec"; /* Lead Router */
+  var SITE_KEY = "tap-badge";
   var MANAGER_EMAIL = "manager@tiffindevelopments.com"; /* the Google account clients add as a manager */
   var UPLOAD_LINK = "";                               /* GoHighLevel upload form. Leave empty to use text and email. */
 
@@ -142,6 +190,40 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
     var t = e.target.closest('[data-go]'); if(!t) return;
     trail.push(t.dataset.go); show(t.dataset.go);
   });
+
+  /* ---- set-up details: badge names, town, Google profile. Emailed to us when they leave step 2. ---- */
+  var who = {}; try{ who = JSON.parse(localStorage.getItem('tb-signup') || '{}') || {}; }catch(err){ who = {}; }
+  function go(name){ trail.push(name); show(name); }
+  function v(id){ return document.getElementById(id).value.trim(); }
+  document.getElementById('startBtn').addEventListener('click', function(){ go(who.business && who.phone ? 'badges' : 'who'); });
+  document.getElementById('whoNext').addEventListener('click', function(){
+    var biz = document.getElementById('w-biz'), ph = document.getElementById('w-phone'), bad;
+    [biz, ph].forEach(function(el){ var b = !el.value.trim(); el.setAttribute('aria-invalid', b ? 'true' : 'false'); if(b && !bad){ bad = el; } });
+    if(bad){ bad.focus(); return; }
+    who.business = biz.value.trim(); who.phone = ph.value.trim(); go('badges');
+  });
+  var list = document.getElementById('badgeList'), add = document.getElementById('addBadge');
+  add.addEventListener('click', function(){
+    var n = list.querySelectorAll('input').length + 1, i = document.createElement('input');
+    i.placeholder = 'First name'; i.autocomplete = 'off'; i.setAttribute('autocapitalize', 'words'); i.setAttribute('aria-label', 'Badge ' + n + ' first name');
+    list.insertBefore(i, add); i.focus(); if(n >= 5) add.hidden = true;
+  });
+  var sent = '';
+  document.getElementById('findNext').addEventListener('click', function(){
+    var names = [].map.call(list.querySelectorAll('input'), function(i){ return i.value.trim(); }).filter(Boolean);
+    var lines = ['TAP BADGE SET-UP DETAILS', 'Business: ' + (who.business || 'not given')];
+    for(var n = 0; n < 5; n++) lines.push('Badge ' + (n + 1) + ': ' + (names[n] || 'no name yet'));
+    lines.push('Town: ' + (v('w-city') || 'not given'), 'Google profile: ' + (v('w-gbp') || 'not given, find by name and town'), 'Plan picked: ' + (who.plan || 'see Stripe'));
+    var body = JSON.stringify({ site: SITE_KEY, name: who.name || who.business || 'Tap Badge customer', phone: who.phone || '', email: who.email || '', city: v('w-city'),
+      service: 'Tap Badge set-up', message: lines.join('\n'), source: 'Tap Badge set-up details', pageUrl: window.location.href, botcheck: '' });
+    if(body !== sent){ sent = body; try{ fetch(ENDPOINT, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: body }).catch(function(){}); }catch(err){} }
+    go('google');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    var btn = e.target.closest('.screen').querySelector('.acts .btn'); if(btn) btn.click();
+  });
+
   back.addEventListener('click', function(){ if(trail.length > 1){ trail.pop(); show(trail[trail.length - 1]); } });
   var copy = document.getElementById('copy');
   copy.addEventListener('click', function(){

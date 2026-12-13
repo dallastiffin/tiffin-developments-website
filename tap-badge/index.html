@@ -221,44 +221,23 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
 </div></div></section>
 
 <section class="sec book" id="start"><div class="wrap">
-<div class="sec-head"><h2>Get your badges</h2><p>Four short steps. It takes about two minutes, and we do the rest.</p></div>
+<div class="sec-head"><h2>Get your badges</h2><p>Takes about 20 seconds. You set up your badges right after you pay.</p></div>
 <form class="form" id="tbForm" novalidate>
-<fieldset><legend><span aria-hidden="true">1</span>Your business</legend>
+<fieldset>
 <div class="field"><label for="t-biz">Business name</label><input id="t-biz" name="business" required autocomplete="organization"></div>
 <div class="field"><label for="t-name">Your name</label><input id="t-name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="t-phone">Mobile phone</label><input id="t-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
 <div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="t-trade">Trade</label><input id="t-trade" name="trade" placeholder="Roofing, HVAC, plumbing"></div>
-<div class="field"><label for="t-city">Town or city</label><input id="t-city" name="city" autocomplete="address-level2"></div>
 </fieldset>
-<fieldset><legend><span aria-hidden="true">2</span>Your Google profile</legend>
-<p class="hint">Paste your Google Business Profile link. No link handy? Leave it blank and we will find you by your business name and town.</p>
-<div class="field full"><label for="t-gbp">Google Business Profile link <span class="optl">(optional)</span></label><input id="t-gbp" name="gbp" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></div>
-</fieldset>
-<fieldset><legend><span aria-hidden="true">3</span>Who wears the badges</legend>
-<p class="hint">A first name is enough. It is how taps show up in your report. Leave any blank if you are not sure yet.</p>
-<div class="field"><label for="t-b1">Badge 1</label><input id="t-b1" name="badge1" autocomplete="off"></div>
-<div class="field"><label for="t-b2">Badge 2</label><input id="t-b2" name="badge2" autocomplete="off"></div>
-<div class="field"><label for="t-b3">Badge 3</label><input id="t-b3" name="badge3" autocomplete="off"></div>
-<div class="field"><label for="t-b4">Badge 4</label><input id="t-b4" name="badge4" autocomplete="off"></div>
-<div class="field"><label for="t-b5">Badge 5</label><input id="t-b5" name="badge5" autocomplete="off"></div>
-<div class="field full"><label for="t-msg">Anything we should know? <span class="optl">(optional)</span></label><textarea id="t-msg" name="message" rows="2"></textarea></div>
-</fieldset>
-<fieldset class="plans"><legend><span aria-hidden="true">4</span>Pick your plan</legend>
+<fieldset class="plans">
 <label class="plan"><input type="radio" name="plan" value="Monthly, $297 + HST" checked><span><b>Monthly</b>$297 a month plus HST. Cancel any time.</span></label>
 <label class="plan"><input type="radio" name="plan" value="Yearly, $2,970 + HST"><span><b>Yearly</b>$2,970 a year plus HST. Two months free.</span></label>
 <p class="hint" style="margin-top:0">Both plans come with 30-day money back.</p>
 </fieldset>
 <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="field full"><button class="btn" type="submit">Send my setup details</button></div>
+<div class="field full"><button class="btn" type="submit">Continue to payment</button></div>
 </form>
 <p class="form-status" id="tbStatus" role="status" hidden></p>
-<div class="done" id="tbDone" hidden tabindex="-1">
-<h3>Got it. Your setup details are in.</h3>
-<ol id="tbNext"></ol>
-<a class="btn" id="tbPay" hidden>Pay and start</a>
-<p>Questions? Call or text <a href="tel:+12495440677">(249) 544-0677</a> or email <a href="mailto:dallas@tiffindevelopments.com">dallas@tiffindevelopments.com</a>.</p>
-</div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
@@ -291,13 +270,15 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
   badge.addEventListener('click', play);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(play, 900);
 
-  /* ---- sign-up ---- */
-  var form = document.getElementById('tbForm'), status = document.getElementById('tbStatus'), done = document.getElementById('tbDone');
+  /* ---- sign-up: five answers, then straight to Stripe. Badge names, Google profile and
+     the customer list are collected after payment on /welcome/. ---- */
+  var form = document.getElementById('tbForm'), status = document.getElementById('tbStatus');
   var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
   var qs = new URLSearchParams(window.location.search);
   var src = (qs.get('src') || qs.get('utm_source') || '').replace(/[^a-z0-9_-]/gi,'').slice(0,30);
   function val(k){ var el = form.elements[k]; return el ? el.value.trim() : ''; }
   function show(text, kind){ status.hidden = false; status.textContent = text; status.className = 'form-status ' + kind; btn.disabled = false; btn.textContent = label; }
+  window.addEventListener('pageshow', function(){ btn.disabled = false; btn.textContent = label; });
   form.addEventListener('input', function(ev){ if(ev.target.getAttribute('aria-invalid') === 'true' && ev.target.value.trim()) ev.target.setAttribute('aria-invalid','false'); });
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -307,46 +288,30 @@ body.tb{--ink:#14213D;--muted:#4D586E;--line:#DADFE8;--soft:#F1F3F7;--tint:#EEF5
       el.setAttribute('aria-invalid', bad ? 'true' : 'false');
       if(bad){ missing.push(need[k]); first = first || el; }
     });
-    if(missing.length){ show('Please add ' + missing.join(', ') + ' so we can set up your badges.', 'error'); first.focus(); return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
-    var badges = [val('badge1'), val('badge2'), val('badge3'), val('badge4'), val('badge5')];
+    if(missing.length){ show('Please add ' + missing.join(', ') + '.', 'error'); first.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Opening payment…'; status.hidden = true;
     var lines = [
-      'TAP BADGE SIGN-UP',
+      'TAP BADGE: STARTED SIGN-UP, NOT PAID YET',
       'Business: ' + val('business'),
-      'Trade: ' + (val('trade') || 'not given'),
-      'Google profile: ' + (val('gbp') || 'not given, find by name and town'),
-      'Badge 1: ' + (badges[0] || 'no name yet'),
-      'Badge 2: ' + (badges[1] || 'no name yet'),
-      'Badge 3: ' + (badges[2] || 'no name yet'),
-      'Badge 4: ' + (badges[3] || 'no name yet'),
-      'Badge 5: ' + (badges[4] || 'no name yet'),
       'Plan: ' + val('plan'),
-      'Came from: ' + (src || 'website')
+      'Came from: ' + (src || 'website'),
+      '',
+      'Badge names, town and Google profile arrive in a second email once they pay and start set-up.'
     ];
-    if(val('message')) lines.push('', 'Note: ' + val('message'));
-    var payload = { site: SITE_KEY, name: val('name'), phone: val('phone'), email: val('email'), city: val('city'), service: 'Tap Badge',
-      message: lines.join('\n'), source: 'Tap Badge sign-up' + (src ? ' (' + src + ')' : ''), pageUrl: window.location.href, botcheck: val('botcheck') };
-    var fail = "That didn't go through. Call or text (249) 544-0677 and we'll set you up by phone.";
-    function ok(){
-      var PAY_LINK = val('plan').indexOf('Yearly') === 0 ? PAY_LINKS.yearly : PAY_LINKS.monthly;
-      var steps = [
-        PAY_LINK ? 'Pay on the next screen to start.' : 'We text you a secure link to pay and start.',
-        'Send us your past-customer list. We will text you how.',
-        'Add us as a manager on your Google profile. We will send the steps.',
-        'We program your badges and bring or ship them, ready to tap.'];
-      document.getElementById('tbNext').innerHTML = steps.map(function(s){ return '<li>' + s + '</li>'; }).join('');
-      if(PAY_LINK){
-        var pay = document.getElementById('tbPay');
-        pay.href = PAY_LINK + (PAY_LINK.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(payload.email);
-        pay.hidden = false;
-      }
-      form.style.display = 'none'; status.hidden = true; done.hidden = false; done.focus();
-      done.scrollIntoView({block:'center'});
+    var payload = { site: SITE_KEY, name: val('name'), phone: val('phone'), email: val('email'), city: '', service: 'Tap Badge',
+      message: lines.join('\n'), source: 'Tap Badge started sign-up' + (src ? ' (' + src + ')' : ''), pageUrl: window.location.href, botcheck: val('botcheck') };
+    /* remembered for the set-up screens after payment (same browser only) */
+    try{ localStorage.setItem('tb-signup', JSON.stringify({business: val('business'), name: val('name'), phone: val('phone'), email: val('email'), plan: val('plan'), src: src})); }catch(err){}
+    var link = val('plan').indexOf('Yearly') === 0 ? PAY_LINKS.yearly : PAY_LINKS.monthly, went = false;
+    function pay(){
+      if(went) return; went = true;
+      window.location.href = link + (link.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(payload.email);
     }
+    /* Stripe opens once the details are sent, or after 4 seconds either way */
+    setTimeout(pay, 4000);
     try{
-      fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
-        .then(ok).catch(function(){ show(fail, 'error'); });
-    }catch(err){ show(fail, 'error'); }
+      fetch(ENDPOINT, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) }).then(pay, pay);
+    }catch(err){ pay(); }
   });
 })();
 </script>
