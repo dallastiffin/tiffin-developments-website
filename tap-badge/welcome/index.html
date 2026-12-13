@@ -51,7 +51,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 .fields input::placeholder{color:#8A93A6;font-weight:400}
 .add{background:none;border:0;padding:10px 4px;font:600 16px var(--font);color:var(--ink);cursor:pointer;justify-self:start}
 .add[hidden]{display:none}
-@media (max-height:680px){.fields{gap:7px;margin-top:12px}.fields input{min-height:46px;padding:8px 14px;font-size:17px}[data-s=badges] .body > p,[data-s=find] .body > p{margin-top:8px}}
+@media (max-height:680px){.fields{gap:7px;margin-top:12px}.fields input{min-height:46px;padding:8px 14px;font-size:17px}[data-s=badges] .body > p,[data-s=find] .body > p,[data-s=link] .body > p{margin-top:8px}}
 .fine{font-size:14.5px;color:var(--muted);text-align:center;margin:2px 0 0}
 .fine a{color:var(--ink);font-weight:600}
 @media (max-height:640px){.how{gap:6px;margin-top:14px}.mark{width:64px;height:64px;border-radius:18px;margin-bottom:16px}.mark svg{width:32px;height:32px}.how li{padding:9px 12px}}
@@ -74,7 +74,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 7h4"/><circle cx="12" cy="14" r="2.6"/></svg></div>
 <h1>You’re in.</h1>
-<p>Four quick things and you’re set.</p>
+<p>Five quick things and you’re set.</p>
 </div>
 <div class="acts"><button class="btn" type="button" id="startBtn">Start</button></div>
 </section>
@@ -90,9 +90,9 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="acts"><button class="btn" type="button" id="whoNext">Next</button></div>
 </section>
 
-<section class="screen" data-s="badges" data-p="20">
+<section class="screen" data-s="badges" data-p="16">
 <div class="body">
-<p class="step">1 of 4</p>
+<p class="step">1 of 5</p>
 <h1>Who wears a badge?</h1>
 <p>First names. Up to five.</p>
 <div class="fields" id="badgeList">
@@ -103,9 +103,9 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="acts"><button class="btn" type="button" data-go="find">Next</button><button class="link" type="button" data-go="find">Not sure yet</button></div>
 </section>
 
-<section class="screen" data-s="find" data-p="40">
+<section class="screen" data-s="find" data-p="33">
 <div class="body">
-<p class="step">2 of 4</p>
+<p class="step">2 of 5</p>
 <h1>Where do we ship them?</h1>
 <div class="fields">
 <div><label for="w-street">Street address</label><input id="w-street" autocomplete="street-address"></div>
@@ -116,19 +116,31 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="acts"><button class="btn" type="button" id="findNext">Next</button><button class="link" type="button" id="haveBadges">I already have my badges</button></div>
 </section>
 
-<section class="screen" data-s="google" data-p="60">
+<section class="screen" data-s="link" data-p="50">
+<div class="body">
+<p class="step">3 of 5</p>
+<h1>Your Google profile link</h1>
+<p>Have it handy? Paste it. If not, we’ll find you.</p>
+<div class="fields">
+<input id="w-gbp" aria-label="Google profile link" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://">
+</div>
+</div>
+<div class="acts"><button class="btn" type="button" id="linkNext">Next</button><button class="link" type="button" id="linkSkip">Skip</button></div>
+</section>
+
+<section class="screen" data-s="google" data-p="66">
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.6 3.2-5.6 6.5-5.6 1.2 0 2.300.26 3.300.76"/><path d="M18 14v6M15 17h6"/></svg></div>
-<p class="step">3 of 4</p>
+<p class="step">4 of 5</p>
 <h1>Approve our Google request</h1>
 <p>Google will email you shortly. Open it and tap Approve.</p>
 </div>
 <div class="acts"><button class="btn" type="button" data-go="list">Done</button><button class="link" type="button" data-go="manual">No email?</button></div>
 </section>
 
-<section class="screen" data-s="manual" data-p="60">
+<section class="screen" data-s="manual" data-p="66">
 <div class="body">
-<p class="step">3 of 4</p>
+<p class="step">4 of 5</p>
 <h1>Add us yourself</h1>
 <ol class="how">
 <li><span>Search your business on Google</span></li>
@@ -141,10 +153,10 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="acts"><button class="btn alt" type="button" id="copy">Copy our email</button><button class="btn" type="button" data-go="list">Done</button></div>
 </section>
 
-<section class="screen" data-s="list" data-p="80">
+<section class="screen" data-s="list" data-p="83">
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></div>
-<p class="step">4 of 4</p>
+<p class="step">5 of 5</p>
 <h1>Send your past customers</h1>
 <p>Any format. A file, a spreadsheet or photos of invoices.</p>
 <p class="later">Don’t have it now? That’s ok. Dallas will call you shortly to connect.</p>
@@ -211,21 +223,28 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
     list.insertBefore(i, add); i.focus(); if(n >= 5) add.hidden = true;
   });
   var sent = '';
+  var hasBadges = false;
   function ship(have){
     if(!have){
       var bad; ['w-street', 'w-city', 'w-postal'].forEach(function(id){ var el = document.getElementById(id), b = !el.value.trim(); el.setAttribute('aria-invalid', b ? 'true' : 'false'); if(b && !bad) bad = el; });
       if(bad){ bad.focus(); return; }
     }
+    hasBadges = have; go('link');
+  }
+  function sendDetails(){
+    var have = hasBadges;
     var names = [].map.call(list.querySelectorAll('input'), function(i){ return i.value.trim(); }).filter(Boolean);
     var lines = ['TAP BADGE SET-UP DETAILS', 'Business: ' + (who.business || 'not given')];
     for(var n = 0; n < 5; n++) lines.push('Badge ' + (n + 1) + ': ' + (names[n] || 'no name yet'));
     lines.push('Ship badges to: ' + (have ? 'ALREADY HAS BADGES, nothing to ship' : v('w-street') + ', ' + v('w-city') + ', ' + v('w-postal')),
-      'Town: ' + (v('w-city') || 'not given'), 'Plan picked: ' + (who.plan || 'see Stripe'));
+      'Town: ' + (v('w-city') || 'not given'), 'Google profile: ' + (v('w-gbp') || 'not given, find by name and town'), 'Plan picked: ' + (who.plan || 'see Stripe'));
     var body = JSON.stringify({ site: SITE_KEY, name: who.name || who.business || 'Tap Badge customer', phone: who.phone || '', email: who.email || '', city: v('w-city'),
       service: 'Tap Badge set-up', message: lines.join('\n'), source: 'Tap Badge set-up details', pageUrl: window.location.href, botcheck: '' });
     if(body !== sent){ sent = body; try{ fetch(ENDPOINT, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: body }).catch(function(){}); }catch(err){} }
     go('google');
   }
+  document.getElementById('linkNext').addEventListener('click', sendDetails);
+  document.getElementById('linkSkip').addEventListener('click', function(){ document.getElementById('w-gbp').value = ''; sendDetails(); });
   document.getElementById('findNext').addEventListener('click', function(){ ship(false); });
   document.getElementById('haveBadges').addEventListener('click', function(){ ship(true); });
   document.querySelector('[data-s=find]').addEventListener('input', function(e){ if(e.target.value.trim()) e.target.setAttribute('aria-invalid', 'false'); });

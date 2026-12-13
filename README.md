@@ -17,7 +17,7 @@ within a minute or two.
   `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
   Links to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
 - `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment. One step per
-  screen (welcome, badge names, shipping address, Google access, add-us-yourself fallback, customer list, done);
+  screen (welcome, badge names, shipping address, optional Google profile link, Google access, add-us-yourself fallback, customer list, done);
   nothing scrolls. The landing-page form only asks business, name, phone, email and plan, then opens Stripe; it saves
   those answers in the browser (`tb-signup`) so the welcome screens know who it is, and the welcome screens email the
   set-up details through the Lead Router (source "Tap Badge set-up details"). The Lead Router script words the two
