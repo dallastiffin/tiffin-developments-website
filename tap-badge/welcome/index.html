@@ -157,14 +157,14 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></div>
 <p class="step">5 of 5</p>
-<h1>Send your past customers</h1>
-<p>Any format. A file, a spreadsheet or photos of invoices.</p>
+<h1>Send 10 recent customers</h1>
+<p>Names and mobile numbers. Any format. Send the rest later.</p>
 <p class="later">Don’t have it now? That’s ok. Dallas will call you shortly to connect.</p>
 </div>
 <div class="acts">
 <a class="btn" id="listBtn" href="sms:+12495440677">Text it to (249) 544-0677</a>
 <a class="btn alt" id="mailBtn" href="mailto:manager@tiffindevelopments.com?subject=Past%20customer%20list">Email it</a>
-<p class="fine">Only customers you have done work for.</p>
+<p class="fine">Only customers you have done work for. <a href="../terms/">Terms</a></p>
 <button class="link" type="button" data-go="done">Continue</button>
 </div>
 </section>
@@ -173,7 +173,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
 <div class="body">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h1>All set.</h1>
-<p>We’ll program your badges and start your review texts.</p>
+<p id="doneMsg">Badges ship within 1 business day. Review texts start as soon as we have your list.</p>
 </div>
 <div class="acts"><a class="btn alt" href="tel:+12495440677">Call or text (249) 544-0677</a><p class="fine">Tap Badge, powered by <a href="https://www.tiffindevelopments.com/">Tiffin Developments</a></p></div>
 </section>
@@ -230,6 +230,7 @@ h1{font-family:var(--disp);font-stretch:112%;font-weight:800;letter-spacing:-.02
       if(bad){ bad.focus(); return; }
     }
     hasBadges = have; go('link');
+    document.getElementById('doneMsg').textContent = have ? 'Review texts start as soon as we have your list.' : 'Badges ship within 1 business day. Review texts start as soon as we have your list.';
   }
   function sendDetails(){
     var have = hasBadges;

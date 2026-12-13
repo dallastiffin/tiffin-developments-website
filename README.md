@@ -16,6 +16,8 @@ within a minute or two.
   alerts to manager@ and dallas@tiffindevelopments.com); `?src=door` or
   `?src=fb` on the URL is recorded with the lead. Set `PAY_LINKS` (monthly, annual) in the page script to Stripe Payment
   Links to show a pay button after sign-up. Badges themselves are managed at `/t/dashboard` (td-tap-tracker Worker).
+- `tap-badge/terms/` — plain-language Tap Badge terms (tapbadge.ca/terms/). Linked from the sign-up form, the footer and
+  the Stripe checkout tick box. The money-back deadline (7 days) and shipping promise (1 business day) live here.
 - `tap-badge/welcome/` — where Stripe sends a new Tap Badge client after payment. One step per
   screen (welcome, badge names, shipping address, optional Google profile link, Google access, add-us-yourself fallback, customer list, done);
   nothing scrolls. The landing-page form only asks business, name, phone, email and plan, then opens Stripe; it saves

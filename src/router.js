@@ -5,7 +5,7 @@
 const TAP_HOSTS = new Set(['tapbadge.ca', 'www.tapbadge.ca']);
 const TAP_ORIGIN = 'https://tapbadge.ca';
 const MAIN_ORIGIN = 'https://www.tiffindevelopments.com';
-const TAP_PAGES = new Set(['', '/welcome', '/door']); // -> /tap-badge, /tap-badge/welcome, /tap-badge/door
+const TAP_PAGES = new Set(['', '/welcome', '/door', '/terms']); // -> /tap-badge, /tap-badge/welcome, /tap-badge/door, /tap-badge/terms
 
 export default {
   async fetch(request, env) {
